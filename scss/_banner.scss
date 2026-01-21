@@ -1,0 +1,140 @@
+// Блок: Banner
+.banner {
+    background: $color-bg;
+    padding: 0 10px;
+
+    &__container {
+        max-width: $container-width;
+        margin: 0 auto;
+        border-radius: $border-radius;
+        overflow: hidden;
+    }
+
+    &__content {
+        display: flex;
+        align-items: flex-start;
+        position: relative;
+        background-color: $color-bg-light;
+        height: 148px;
+        padding: 18px 0 8px 48px;
+        &::after{
+            content: "";
+            position: absolute;
+            display: block;
+            right: 0;
+            bottom: 0;
+            width: 355px;
+            height: 148px;
+            background: url(../img/banner-img.png) no-repeat right bottom;
+            z-index: 0;
+        }
+    }
+
+    &__text-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-xs;
+        z-index: 100;
+    }
+
+    &__title {
+        font-size: 32px;
+        font-weight: $font-weight-bold;
+        color: $color-text;
+        line-height: 40px;
+        margin: 0;
+        max-width: 700px;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacing-xs;
+        color: $color-link;
+        text-decoration: none;
+        font-size: 14px;
+        transition: opacity $transition-fast;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__info-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid $color-text;
+        color: $color-text;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: $font-weight-semibold;
+        font-family: Arial, sans-serif;
+        flex-shrink: 0;
+        text-decoration: none !important;
+    }
+
+    @include mobile {
+        padding: 0;
+        &__container {
+            border-radius: 0;
+        }
+        &__content {
+            flex-direction: column;
+            text-align: center;
+            gap: $spacing-xl;
+            align-items: flex-start;
+            border-radius: 0;
+            padding: 193px $spacing-lg $spacing-lg $spacing-lg;
+            height: auto;
+            &::after{
+                content: "";
+                position: absolute;
+                display: block;
+                right: 0;
+                bottom: auto;
+                top: 0;
+                width: 375px;
+                height: 183px;
+                background: url(../img/banner-img-mobile.png) no-repeat right bottom;
+            }
+        }
+
+        &__text-wrapper {
+            align-items: flex-start;
+        }
+
+        &__title {
+            font-size: 22px;
+            text-align: left;
+            line-height: 30px;
+        }
+
+        &__link {
+            justify-content: flex-start;
+            text-align: left;
+        }
+    }
+
+    @include tablet {
+        padding: 0;
+        &__title {
+            font-size: 32px;
+        }
+        &__content {
+            padding: $spacing-lg;
+            &::after{
+                right: -50px;
+            }
+        }
+    }
+
+    @include desktop-large {
+        &__container {
+            max-width: $container-width-large;
+        }
+    }
+}

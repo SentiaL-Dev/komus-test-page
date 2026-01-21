@@ -1,0 +1,73 @@
+// Блок: Benefits Section
+.benefits-section {
+    background: $color-bg;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-xl;
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        gap: $spacing-lg;
+    }
+
+}
+
+// Блок: Benefit Card
+.benefit-card {
+    background: $color-bg-light;
+    padding: $spacing-lg $spacing-lg $spacing-xxxxl $spacing-lg;
+    border-radius: $border-radius;
+    text-align: left;
+
+    &__icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: $spacing-sm;
+        @include flex-center;
+
+        svg {
+            width: 60px;
+            height: 60px;
+        }
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: $font-weight-bold;
+        color: $color-text;
+        line-height: 22px;
+        margin-bottom: 4px;
+    }
+
+    &__text {
+        font-size: 14px;
+        color: $color-text;
+        line-height: 18px;
+    }
+
+    @include mobile {
+        padding: $spacing-md;
+
+        &__icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: $spacing-sm;
+
+            svg {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        &__title {
+            font-size: 20px;
+        }
+
+        &__text {
+            font-size: 15px;
+        }
+    }
+}

@@ -1,0 +1,53 @@
+// Цвета
+$color-primary: #DA1F2A;
+$color-primary-light: #EF5350;
+$color-primary-focus: rgba(197, 40, 40, 0.8);
+$color-primary-focus-shadow: rgba(197, 40, 40, 0.3);
+
+$color-text:  #363A47;
+$color-text-light: #666666;
+$color-link: #4A90E2;
+$color-white: #ffffff;
+$color-bg: #ffffff;
+$color-bg-light: #F8F9FC;
+$color-overlay: rgba(0, 0, 0, 0.5);
+
+// Шрифты
+$font-family: Montserrat, Arial, sans-serif;
+$font-weight-normal: 400;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Размеры
+$container-width: 984px;
+$container-width-large: 1320px;
+$border-radius: 8px;
+$border-radius-large: 12px;
+$border-radius-modal: 20px;
+
+// Отступы
+$spacing-xs: 8px;
+$spacing-sm: 12px;
+$spacing-md: 20px;
+$spacing-lg: 24px;
+$spacing-xl: 30px;
+$spacing-xxl: 40px;
+$spacing-xxxl: 48px;
+$spacing-xxxxl: 50px;
+
+// Брейкпоинты
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1400px;
+
+// Z-index
+$z-modal: 1000;
+$z-modal-content: 1001;
+
+// Тени
+$shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+$shadow-inset: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+
+// Переходы
+$transition-fast: 0.2s;
+$transition-normal: 0.3s;

@@ -1,0 +1,164 @@
+// Блок: Modal
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: $z-modal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility $transition-normal, opacity $transition-normal;
+
+    &--active {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    &__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: $color-overlay;
+        backdrop-filter: blur(2px);
+    }
+
+    &__content {
+        position: relative;
+        background: $color-bg;
+        border-radius: $border-radius-large;
+        max-width: 700px;
+        width: 90%;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: $shadow-lg;
+        z-index: $z-modal-content;
+        transform: translateY(0);
+        transition: transform $transition-normal ease-out;
+    }
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: $spacing-lg;
+    }
+
+    &__title {
+        font-size: 26px;
+        font-weight: $font-weight-normal;
+        color: $color-text;
+        padding-right: $spacing-md;
+        line-height: 1.3;
+    }
+
+    &__close {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        @include flex-center;
+        flex-shrink: 0;
+        transition: opacity $transition-fast;
+
+        &:hover {
+            opacity: 0.7;
+        }
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    &__body {
+        padding: 0 $spacing-lg $spacing-lg $spacing-lg;
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    &__text {
+        font-size: 16px;
+        color: $color-text;
+        line-height: 22px;
+
+        p {
+            margin-bottom: $spacing-sm;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    @include mobile {
+        align-items: flex-end;
+        justify-content: center;
+        opacity: 1;
+        visibility: visible;
+        transition: visibility 0s;
+
+        &:not(&--active) {
+            visibility: hidden;
+            transition: visibility 0s $transition-normal;
+        }
+
+        &__content {
+            max-width: 100%;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: $border-radius-modal $border-radius-modal 0 0;
+            transform: translateY(100%);
+            transition: transform $transition-normal ease-out;
+        }
+
+        &--active &__content {
+            transform: translateY(0);
+        }
+
+        &__header {
+            padding: $spacing-lg $spacing-md $spacing-sm;
+            position: relative;
+            &::after{
+                content: "";
+                display: block;
+                width: 140px;
+                height: 5px;
+                border-radius: 2px;
+                background-color: #BEBEBE;
+                position: absolute;
+                top: 8px;
+                left: calc(50% - 70px);
+            }
+        }
+
+        &__close {
+            display: none;
+        }
+
+        &__title {
+            font-size: 20px;
+            padding-right: $spacing-sm;
+        }
+
+        &__body {
+            padding: $spacing-md;
+        }
+
+        &__text {
+            font-size: 15px;
+
+            p {
+                margin-bottom: 14px;
+            }
+        }
+    }
+}

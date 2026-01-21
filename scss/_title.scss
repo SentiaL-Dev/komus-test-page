@@ -1,0 +1,17 @@
+// Блок: Title
+.title {
+    font-size: 34px;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+    margin-bottom: $spacing-xxxl;
+    text-align: left;
+
+    @include mobile {
+        font-size: 18px;
+        margin-bottom: $spacing-sm;
+    }
+
+    @include tablet {
+        font-size: 26px;
+    }
+}

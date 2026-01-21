@@ -1,0 +1,85 @@
+// Блок: FAQ
+.faq {
+    background: $color-bg;
+
+    &__list {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
+
+// Блок: FAQ Item
+.faq-item {
+    padding: $spacing-sm;
+    background-color: $color-bg-light;
+    border-radius: $border-radius;
+    margin-bottom: $spacing-sm;
+
+    &__question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: $font-weight-bold;
+        color: $color-text;
+        padding: 0;
+        user-select: none;
+    }
+
+    &__chevron {
+        flex-shrink: 0;
+        margin-left: $spacing-md;
+        transition: transform $transition-normal;
+        transform: rotate(180deg);
+    }
+
+    &--active &__chevron {
+        transform: rotate(0deg);
+    }
+
+    &__answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: all $transition-normal;
+        padding: 0;
+
+        p {
+            font-size: 14px;
+            color: $color-text-light;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin-left: $spacing-lg;
+            color: $color-text-light;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: $spacing-xs;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+    }
+
+    &--active &__answer {
+        max-height: 500px;
+        padding-top: $spacing-sm;
+    }
+
+    @include mobile {
+        &__question {
+            font-size: 16px;
+            padding: 0;
+        }
+
+        &__answer {
+            p,
+            li {
+                font-size: 15px;
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+// Главный файл SCSS
+@import 'variables';
+@import 'mixins';
+@import 'reset';
+@import 'banner';
+@import 'title';
+@import 'steps';
+@import 'cta';
+@import 'benefits';
+@import 'faq';
+@import 'modal';
+
+// Медиа-запросы для секций
+@include mobile {
+    section {
+        padding: $spacing-lg 0;
+    }
+}
+
+@include desktop-large {
+    .container {
+        max-width: $container-width-large;
+    }
+}

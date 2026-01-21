@@ -1,0 +1,26 @@
+// Миксины для медиа-запросов
+@mixin mobile {
+    @media (max-width: $breakpoint-mobile) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: #{$breakpoint-mobile + 1px}) and (max-width: $breakpoint-tablet) {
+        @content;
+    }
+}
+
+@mixin desktop-large {
+    @media (min-width: $breakpoint-desktop) {
+        @content;
+    }
+}
+
+// Миксин для flex-центра
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+

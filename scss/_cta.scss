@@ -1,0 +1,93 @@
+// Блок: CTA
+.cta {
+    &__block {
+        display: flex;
+        align-items: center;
+        justify-content:center;
+        background: $color-bg-light;
+        padding: $spacing-lg 0;
+        overflow: hidden;
+        border-radius: $border-radius;
+    }
+
+    &__text {
+        font-size: 26px;
+        font-weight: $font-weight-semibold;
+        color: $color-text;
+        text-align: center;
+        margin: 0;
+        margin-right: $spacing-lg;
+    }
+
+    &__button {
+        display: inline-block;
+        background: $color-primary;
+        color: $color-white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: $font-weight-normal;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color $transition-normal, box-shadow $transition-fast;
+        white-space: nowrap;
+        font-family: inherit;
+        text-align: center;
+        outline: none;
+
+        // Normal
+        &:link,
+        &:visited {
+            background: $color-primary;
+            color: $color-white;
+        }
+
+        // Hover
+        &:hover {
+            background: $color-primary-light;
+        }
+
+        // Active
+        &:active {
+            background: $color-primary;
+            outline: none;
+            box-shadow: $shadow-inset;
+        }
+
+        // Focus
+        &:focus {
+            background: $color-primary;
+            outline: 2px solid $color-primary-focus;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px $color-primary-focus-shadow;
+        }
+
+        &:active:focus {
+            outline: none;
+            box-shadow: $shadow-inset;
+        }
+    }
+
+    @include mobile {
+        padding: $spacing-xxl 0;
+
+        &__block {
+            flex-direction: column;
+            text-align: center;
+            gap: $spacing-lg;
+            padding: $spacing-md;
+        }
+
+        &__text {
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+
+        &__button {
+            width: 100%;
+            max-width: 320px;
+            padding: $spacing-sm 32px;
+        }
+    }
+}

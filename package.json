@@ -1,0 +1,29 @@
+{
+  "name": "komus-review-page",
+  "version": "1.0.0",
+  "description": "Landing page for review promotion",
+  "main": "index.html",
+  "scripts": {
+    "dev": "gulp",
+    "build": "gulp build",
+    "sass": "gulp sass",
+    "serve": "gulp serve"
+  },
+  "keywords": [
+    "landing",
+    "review",
+    "promotion"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "browser-sync": "^2.29.3",
+    "gulp": "^4.0.2",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "sass": "^1.69.5"
+  }
+}
